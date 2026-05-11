@@ -1,9 +1,20 @@
 import { join } from 'path';
 import { homedir } from 'os';
+import { createInterface } from 'readline';
 import { existsSync, mkdirSync, cpSync, writeFileSync, readFileSync, chmodSync, appendFileSync } from 'fs';
 import { execSync } from 'child_process';
 import chalk from 'chalk';
 import { ensureDirs, getClawDir, TEMPLATE_DIR, CLAW_HOME } from './config.js';
+
+function confirm(question) {
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  return new Promise(resolve => {
+    rl.question(question, answer => {
+      rl.close();
+      resolve(/^y(es)?$/i.test(answer.trim()));
+    });
+  });
+}
 
 const BIN_DIR = join(CLAW_HOME, 'bin');
 
@@ -20,7 +31,7 @@ exec cc-claw chat ${name} "$@"
   chmodSync(scriptPath, 0o755);
 }
 
-export function initProject(name, options) {
+export async function initProject(name, options) {
   ensureDirs();
   const clawDir = getClawDir(name);
 
@@ -75,9 +86,14 @@ export function initProject(name, options) {
       const rcContent = existsSync(rcFile) ? readFileSync(rcFile, 'utf-8') : '';
 
       if (!rcContent.includes(BIN_DIR)) {
-        appendFileSync(rcFile, `\n# cc-claw commands\n${exportLine}\n`);
-        console.log(chalk.green(`\nAdded ${BIN_DIR} to PATH in ${rcFile}`));
-        console.log(chalk.yellow(`Run ${chalk.cyan(`source ${rcFile}`)} to activate in current terminal.\n`));
+        const yes = await confirm(chalk.yellow(`Add ${BIN_DIR} to PATH in ${rcFile}? [y/N] `));
+        if (yes) {
+          appendFileSync(rcFile, `\n# cc-claw commands\n${exportLine}\n`);
+          console.log(chalk.green(`Added to ${rcFile}. Run ${chalk.cyan(`source ${rcFile}`)} to activate.\n`));
+        } else {
+          console.log(chalk.gray(`Skipped. You can add it manually later:`));
+          console.log(chalk.cyan(`  export PATH="${BIN_DIR}:$PATH"\n`));
+        }
       }
     }
   }
