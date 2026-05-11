@@ -1,0 +1,55 @@
+# Scheduled Tasks Configuration
+#
+# Task types:
+#   cron:     Standard cron expression (e.g., "0 9 * * *")
+#   interval: Fixed interval (e.g., "30m", "2h", "1d")
+#   once:     One-time execution (e.g., "2025-12-31T09:00:00")
+#
+# Fields:
+#   name:        Task identifier
+#   type:        cron | interval | once
+#   schedule:    Cron expression, interval string, or ISO datetime
+#   prompt:      Path to prompt file (relative to project root)
+#   model:       Claude model to use
+#   timeout:     Max execution time in seconds (default: 300)
+#   output:      Directory to write output (relative to project root)
+#   pre_hook:    Shell command to run before the task
+#   enabled:     true | false
+#
+# Example:
+#
+# tasks:
+#   daily_review:
+#     type: cron
+#     schedule: "0 9 * * *"
+#     prompt: prompts/daily_review.md
+#     model: claude-sonnet-4-6
+#     timeout: 300
+#     output: memory/
+#     enabled: true
+#
+#   weekly_summary:
+#     type: cron
+#     schedule: "0 18 * * 5"
+#     prompt: prompts/weekly_summary.md
+#     model: claude-sonnet-4-6
+#     timeout: 600
+#     output: memory/
+#     pre_hook: "echo 'preparing data...'"
+#     enabled: true
+#
+#   check_status:
+#     type: interval
+#     schedule: "2h"
+#     prompt: prompts/status_check.md
+#     model: claude-sonnet-4-6
+#     enabled: true
+#
+#   onboarding:
+#     type: once
+#     schedule: "2025-12-31T09:00:00"
+#     prompt: prompts/onboarding.md
+#     model: claude-sonnet-4-6
+#     enabled: true
+
+tasks: {}
