@@ -1,5 +1,5 @@
 {
-  "name": "cc-claw",
+  "name": "cc-claws",
   "version": "0.1.0",
   "description": "Personal AI assistant framework powered by Claude Code",
   "type": "module",
@@ -8,6 +8,10 @@
   },
   "scripts": {
     "start": "node bin/cc-claw.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhoukeyu/ClaudeCodeClaw"
   },
   "files": [
     "bin/",
