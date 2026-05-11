@@ -2,6 +2,7 @@
 
 import { program } from 'commander';
 import { initProject } from '../src/init.js';
+import { removeProject } from '../src/remove.js';
 import { chatProject } from '../src/chat.js';
 import { taskCommands } from '../src/task.js';
 import { listProjects } from '../src/list.js';
@@ -17,7 +18,14 @@ program
   .description('Create a new claw project')
   .option('-d, --dir <path>', 'Parent directory', '~/.cc-claw/claws')
   .option('-t, --template <path>', 'Custom template directory')
+  .option('--no-path', 'Skip adding ~/.cc-claw/bin to shell PATH')
   .action(initProject);
+
+program
+  .command('remove <name>')
+  .alias('rm')
+  .description('Remove a claw project and its command')
+  .action(removeProject);
 
 program
   .command('chat <name>')

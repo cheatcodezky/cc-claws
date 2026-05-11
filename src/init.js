@@ -63,20 +63,22 @@ export function initProject(name, options) {
   console.log(`  ${chalk.cyan('logs/')}        — Task execution logs`);
 
   // Auto-add BIN_DIR to PATH if not already there
-  const pathDirs = (process.env.PATH || '').split(':');
-  if (!pathDirs.includes(BIN_DIR)) {
-    const shell = process.env.SHELL || '';
-    const rcFile = shell.endsWith('zsh')
-      ? join(homedir(), '.zshrc')
-      : join(homedir(), '.bashrc');
+  if (!options.noPath) {
+    const pathDirs = (process.env.PATH || '').split(':');
+    if (!pathDirs.includes(BIN_DIR)) {
+      const shell = process.env.SHELL || '';
+      const rcFile = shell.endsWith('zsh')
+        ? join(homedir(), '.zshrc')
+        : join(homedir(), '.bashrc');
 
-    const exportLine = `export PATH="${BIN_DIR}:$PATH"`;
-    const rcContent = existsSync(rcFile) ? readFileSync(rcFile, 'utf-8') : '';
+      const exportLine = `export PATH="${BIN_DIR}:$PATH"`;
+      const rcContent = existsSync(rcFile) ? readFileSync(rcFile, 'utf-8') : '';
 
-    if (!rcContent.includes(BIN_DIR)) {
-      appendFileSync(rcFile, `\n# cc-claw commands\n${exportLine}\n`);
-      console.log(chalk.green(`\nAdded ${BIN_DIR} to PATH in ${rcFile}`));
-      console.log(chalk.yellow(`Run ${chalk.cyan(`source ${rcFile}`)} to activate in current terminal.\n`));
+      if (!rcContent.includes(BIN_DIR)) {
+        appendFileSync(rcFile, `\n# cc-claw commands\n${exportLine}\n`);
+        console.log(chalk.green(`\nAdded ${BIN_DIR} to PATH in ${rcFile}`));
+        console.log(chalk.yellow(`Run ${chalk.cyan(`source ${rcFile}`)} to activate in current terminal.\n`));
+      }
     }
   }
 

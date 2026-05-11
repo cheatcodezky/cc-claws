@@ -9,6 +9,16 @@
   "scripts": {
     "start": "node bin/cc-claw.js"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "keywords": ["claude", "ai", "assistant", "claw"],
   "license": "MIT",
   "dependencies": {
